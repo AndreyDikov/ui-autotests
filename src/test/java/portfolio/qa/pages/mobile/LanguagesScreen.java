@@ -18,8 +18,8 @@ public final class LanguagesScreen extends WikiScreen {
     public void addFrench() {
         click(text("Add language"));
         click(id("menu_search_language"));
-        visible(By.className("android.widget.EditText")).sendKeys("French");
-        // The picker shows the native name. The selected list uses the English name.
+        // Native names are built into the APK. English translations need a network request.
+        visible(id("search_src_text")).sendKeys("francais");
         wait.until(ExpectedConditions.textToBe(RESULT, "Français"));
         click(RESULT);
         visible(LIST);
