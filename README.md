@@ -10,6 +10,17 @@
 | Wikipedia | Appium Java Client 9.4.0, UiAutomator2 | `.\gradlew.bat test -Psuite=mobile` |
 | Оба | TestNG 7.11.0, Gradle Wrapper 9.5.1 | `.\gradlew.bat test -Psuite=all` |
 
+## Результаты проверки
+
+[Запуск GitHub Actions для версии 16463d6](https://github.com/AndreyDikov/ui-autotests/actions/runs/52106919503) завершился успешно. Те же тесты прошли локально на Windows с Amazon Corretto 21.0.11. Эмуляторы использовали Android 11 (API 30, x86_64), English (US) и Wikipedia 2.7.50506.
+
+| Набор | Локально на Windows | GitHub Actions на Ubuntu |
+|---|---|---|
+| Каталог | Edge 159.0.4402.78 · 7 из 7 | [Chrome · 7 из 7](https://github.com/AndreyDikov/ui-autotests/actions/runs/52106919503/job/161120735600) |
+| Wikipedia | Android Emulator · 5 из 5 | [Pixel 2 AVD · 5 из 5](https://github.com/AndreyDikov/ui-autotests/actions/runs/52106919503/job/161120735813) |
+
+В общем локальном отчёте Gradle за 27 декабря 2026 года зафиксировано 12 тестов, 0 ошибок и 0 пропусков. Длительность прогона составила 1 мин 48 с.
+
 ## Что проверяют тесты
 
 ### Веб-каталог
@@ -32,7 +43,7 @@ TestNG запускает метод фильтрации дважды чере�
 | Знакомство с приложением | После приветствия последовательно открываются экраны Explore и Reading lists |
 | Пропуск знакомства | Появляются нижняя панель навигации и поле Search Wikipedia |
 | Очистка запроса | Введённый запрос Mars удаляется, поле остаётся доступным |
-| Добавление языка | После выбора French в списке языков Wikipedia остаётся EN и добавляется FR |
+| Добавление языка | Запрос `francais` находит Français. После выбора в списке остаётся EN и добавляется FR |
 | Открытие статьи | Из результатов поиска выбирается точное совпадение Mars, проверяется заголовок открытой статьи |
 
 ## Подготовка
