@@ -6,6 +6,7 @@ import java.net.MalformedURLException;
 import java.net.URI;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
 import org.testng.ITestResult;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
@@ -70,8 +71,9 @@ public class WikipediaTest {
     @Test
     public void addsFrenchToWikipediaLanguages() {
         var languages = onboarding.editLanguages();
+        assertEquals(languages.selectedCodes(), List.of("EN"));
         languages.addFrench();
-        assertTrue(languages.containsFrench(), "French is missing from the selected languages");
+        assertEquals(languages.selectedCodes(), List.of("EN", "FR"));
     }
 
     @Test

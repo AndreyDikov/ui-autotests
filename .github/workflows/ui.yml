@@ -42,6 +42,7 @@ jobs:
       - name: Prepare Wikipedia and Appium
         run: |
           curl -fL --retry 3 -o wikipedia.apk https://releases.wikimedia.org/mobile/android/wikipedia/stable/wikipedia-2.7.50506-r-2024-10-08.apk
+          echo '3f6c5726442e0a128b6f913ae3382a58dba33865d9d5650b01be120ef78ce477  wikipedia.apk' | sha256sum --check
           npm install -g appium@2.19.0
           appium driver install uiautomator2@4.2.9
           ./gradlew testClasses
