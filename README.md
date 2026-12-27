@@ -1,8 +1,8 @@
-# UI-автотесты на Java
+# UI-тесты Books to Scrape и Wikipedia для Android
 
 [![UI tests](https://github.com/AndreyDikov/ui-autotests/actions/workflows/ui.yml/badge.svg)](https://github.com/AndreyDikov/ui-autotests/actions/workflows/ui.yml)
 
-Проект проверяет два пользовательских интерфейса. В каталоге [Books to Scrape](https://books.toscrape.com/) читатель выбирает книгу и сверяет её данные. В приложении [Wikipedia для Android](https://github.com/wikimedia/apps-android-wikipedia) он знакомится с приложением, меняет языки и пользуется поиском.
+12 тестов на Java и TestNG. Selenium проверяет каталог [Books to Scrape](https://books.toscrape.com/), Appium — [Wikipedia для Android](https://github.com/wikimedia/apps-android-wikipedia).
 
 | Набор | Инструменты | Запуск в PowerShell |
 |---|---|---|
@@ -10,16 +10,14 @@
 | Wikipedia | Appium Java Client 9.4.0, UiAutomator2 | `.\gradlew.bat test -Psuite=mobile` |
 | Оба | TestNG 7.11.0, Gradle Wrapper 9.5.1 | `.\gradlew.bat test -Psuite=all` |
 
-## Результаты проверки
+## [Результаты прогона 16463d6](https://github.com/AndreyDikov/ui-autotests/actions/runs/52106919503)
 
-[Запуск GitHub Actions для версии 16463d6](https://github.com/AndreyDikov/ui-autotests/actions/runs/52106919503) завершился успешно. Те же тесты прошли локально на Windows с Amazon Corretto 21.0.11. Эмуляторы использовали Android 11 (API 30, x86_64), English (US) и Wikipedia 2.7.50506.
+Локальный запуск на Windows с Amazon Corretto 21.0.11 занял 1 мин 48 с. Все тесты прошли без пропусков. В обоих прогонах использовались Android 11 (API 30, x86_64), English (US) и Wikipedia 2.7.50506.
 
 | Набор | Локально на Windows | GitHub Actions на Ubuntu |
 |---|---|---|
 | Каталог | Edge 159.0.4402.78 · 7 из 7 | [Chrome · 7 из 7](https://github.com/AndreyDikov/ui-autotests/actions/runs/52106919503/job/161120735600) |
 | Wikipedia | Android Emulator · 5 из 5 | [Pixel 2 AVD · 5 из 5](https://github.com/AndreyDikov/ui-autotests/actions/runs/52106919503/job/161120735813) |
-
-В общем локальном отчёте Gradle за 27 декабря 2026 года зафиксировано 12 тестов, 0 ошибок и 0 пропусков. Длительность прогона составила 1 мин 48 с.
 
 ## Что проверяют тесты
 
@@ -34,17 +32,17 @@
 | Категория из карточки | Ссылка Poetry ведёт к подборке, в которой есть открытая книга |
 | Возврат на главную | Ссылка Home из карточки книги в Travel возвращает на первую страницу полного каталога |
 
-TestNG запускает метод фильтрации дважды через `@DataProvider`. Шесть методов дают семь отдельных проверок. Ожидаемые значения относятся к учебному набору данных сайта.
+Фильтр по категории запускается с двумя наборами данных через `@DataProvider`, поэтому в отчёте семь веб-тестов.
 
 ### Wikipedia
 
 | Сценарий | Проверяемый результат |
 |---|---|
-| Знакомство с приложением | После приветствия последовательно открываются экраны Explore и Reading lists |
-| Пропуск знакомства | Появляются нижняя панель навигации и поле Search Wikipedia |
+| Первый запуск | После приветствия открываются экраны New ways to explore и Reading lists with sync |
+| Кнопка Skip | На главном экране видны нижняя панель навигации и поле Search Wikipedia |
 | Очистка запроса | Введённый запрос Mars удаляется, поле остаётся доступным |
 | Добавление языка | Запрос `francais` находит Français. После выбора в списке остаётся EN и добавляется FR |
-| Открытие статьи | Из результатов поиска выбирается точное совпадение Mars, проверяется заголовок открытой статьи |
+| Открытие статьи | При выборе Mars в результатах поиска открывается статья с заголовком Mars |
 
 ## Подготовка
 
@@ -125,7 +123,9 @@ curl.exe http://127.0.0.1:4723/status
 | `mobile.server`, `mobile.udid` | Адрес сервера Appium и идентификатор устройства |
 | `mobile.package`, `mobile.activity` | Пакет и стартовая Activity приложения |
 
-В [src/test/java/portfolio/qa](src/test/java/portfolio/qa) классы `pages/web` и `pages/mobile` содержат локаторы, действия и ожидания. В `tests/web` и `tests/mobile` находятся сценарии и проверки. В `support` вынесены чтение настроек, создание браузера и общие методы ожидания. TestNG создаёт и закрывает сессии через `@BeforeMethod` и `@AfterMethod(alwaysRun = true)`.
+- [tests](src/test/java/portfolio/qa/tests) — сценарии, проверки и управление сессиями TestNG.
+- [pages](src/test/java/portfolio/qa/pages) — локаторы и действия на страницах каталога и экранах Wikipedia.
+- [support](src/test/java/portfolio/qa/support) — настройки, создание браузера и общие методы ожидания.
 
 ## Отчёты и CI
 
