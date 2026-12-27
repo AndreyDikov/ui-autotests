@@ -19,7 +19,8 @@ public final class LanguagesScreen extends WikiScreen {
         click(text("Add language"));
         click(id("menu_search_language"));
         visible(By.className("android.widget.EditText")).sendKeys("French");
-        wait.until(ExpectedConditions.textToBe(RESULT, "French"));
+        // The picker shows the native name. The selected list uses the English name.
+        wait.until(ExpectedConditions.textToBe(RESULT, "Français"));
         click(RESULT);
         visible(LIST);
         wait.until(ExpectedConditions.numberOfElementsToBe(LANGUAGE_CODE, 2));
